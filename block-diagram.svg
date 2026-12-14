@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="System block diagram">
+  <style>
+    .box { fill:#ffffff; stroke:#2f6f4e; stroke-width:2; }
+    .head { font:700 15px Arial, sans-serif; fill:#1f4d36; }
+    .sub { font:12px Arial, sans-serif; fill:#555; }
+    .arrow { stroke:#2f6f4e; stroke-width:2; fill:none; marker-end:url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#2f6f4e"/>
+    </marker>
+  </defs>
+
+  <!-- Sensors column -->
+  <rect class="box" x="20" y="30" width="200" height="54" rx="8"/>
+  <text class="head" x="120" y="53" text-anchor="middle">Soil Moisture Sensors x2</text>
+  <text class="sub" x="120" y="72" text-anchor="middle">A0 (Tub 1), A1 (Tub 2)</text>
+
+  <rect class="box" x="20" y="110" width="200" height="54" rx="8"/>
+  <text class="head" x="120" y="133" text-anchor="middle">DHT11 Sensor</text>
+  <text class="sub" x="120" y="152" text-anchor="middle">Temp / Humidity, Pin 2</text>
+
+  <rect class="box" x="20" y="190" width="200" height="54" rx="8"/>
+  <text class="head" x="120" y="213" text-anchor="middle">LDR Sensor</text>
+  <text class="sub" x="120" y="232" text-anchor="middle">Light detection, Pin 3</text>
+
+  <!-- Arduino -->
+  <rect class="box" x="320" y="105" width="260" height="95" rx="10" style="fill:#eaf6ef"/>
+  <text class="head" x="450" y="142" text-anchor="middle" font-size="18">Arduino Uno</text>
+  <text class="sub" x="450" y="164" text-anchor="middle">Reactive + Proactive decision logic</text>
+  <text class="sub" x="450" y="182" text-anchor="middle">Non-blocking relay control via millis()</text>
+
+  <!-- Outputs -->
+  <rect class="box" x="680" y="30" width="200" height="54" rx="8"/>
+  <text class="head" x="780" y="53" text-anchor="middle">I2C LCD 16x2</text>
+  <text class="sub" x="780" y="72" text-anchor="middle">Status display, 0x3F</text>
+
+  <rect class="box" x="680" y="110" width="200" height="54" rx="8"/>
+  <text class="head" x="780" y="133" text-anchor="middle">2-Channel Relay</text>
+  <text class="sub" x="780" y="152" text-anchor="middle">Pins 8 and 9 (LOW trigger)</text>
+
+  <rect class="box" x="680" y="190" width="200" height="54" rx="8"/>
+  <text class="head" x="780" y="213" text-anchor="middle">Solenoid Valves x2</text>
+  <text class="sub" x="780" y="232" text-anchor="middle">12V, one per tub zone</text>
+
+  <!-- Watering tubs -->
+  <rect class="box" x="530" y="300" width="180" height="54" rx="8" style="fill:#dff3ff"/>
+  <text class="head" x="620" y="323" text-anchor="middle">Tub 1</text>
+  <text class="sub" x="620" y="342" text-anchor="middle">Zone 1 watering</text>
+
+  <rect class="box" x="730" y="300" width="180" height="54" rx="8" style="fill:#dff3ff"/>
+  <text class="head" x="820" y="323" text-anchor="middle">Tub 2</text>
+  <text class="sub" x="820" y="342" text-anchor="middle">Zone 2 watering</text>
+
+  <!-- Arrows: sensors -> arduino -->
+  <path class="arrow" d="M220 57 L320 110"/>
+  <path class="arrow" d="M220 137 L320 147"/>
+  <path class="arrow" d="M220 217 L320 178"/>
+
+  <!-- Arrows: arduino -> outputs -->
+  <path class="arrow" d="M580 120 L680 70"/>
+  <path class="arrow" d="M580 150 L680 137"/>
+  <path class="arrow" d="M580 217 L680 217"/>
+
+  <!-- Arrows: valves -> tubs -->
+  <path class="arrow" d="M760 244 L680 300"/>
+  <path class="arrow" d="M820 244 L820 300"/>
+
+  <text x="450" y="395" text-anchor="middle" style="font:italic 12px Arial; fill:#777">Sensors feed the Arduino; decision logic drives relays and valves for two independent zones.</text>
+</svg>
